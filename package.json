@@ -1,0 +1,10 @@
+{
+  "name": "chainyield",
+  "version": "1.0.0",
+  "description": "100% client-side DeFi Impermanent Loss (50/50 & 80/20) & German § 22 Nr. 3 EStG Staking Tax calculator",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs"
+  },
+  "license": "MIT"
+}

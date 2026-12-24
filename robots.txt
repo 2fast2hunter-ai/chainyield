@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://2fast2hunter-ai.github.io/chainyield/sitemap.xml

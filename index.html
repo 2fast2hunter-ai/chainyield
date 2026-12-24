@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChainYield — 100 % Offline DeFi Impermanent-Loss &amp; Staking-Steuerrechner (§ 22 Nr. 3 EStG)</title>
+  <meta name="description" content="Kostenloser 100 % clientseitiger DeFi Impermanent-Loss-Rechner (50/50 &amp; 80/20 Pools, APY Break-Even) und Krypto Staking/Lending Steuerrechner für die 256-€-Freigrenze (§ 22 Nr. 3 EStG)." />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logo-badge">CY</div>
+        <div>
+          <strong>ChainYield</strong>
+          <span class="tagline" data-i18n="tagline">100 % Offline DeFi IL- &amp; Staking-Steuerrechner (§ 22 Nr. 3 EStG)</span>
+        </div>
+      </div>
+      <div class="controls-inline">
+        <span class="privacy-pill" data-i18n="privacyPill">🔒 100 % Lokal · Kein Upload</span>
+        <button id="langToggle" class="btn btn-ghost" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-i18n="heroTitle">Impermanent Loss &amp; Staking-Steuer in Sekunden berechnen</h1>
+      <p class="subtitle" data-i18n="heroSubtitle">
+        Prüfe, ob sich dein DeFi-Liquidity-Pool (50/50 oder 80/20) gegenüber HODL wirklich lohnt — und ob deine Staking- &amp; Lending-Rewards unter der strengen 256-€-Freigrenze (§ 22 Nr. 3 EStG) bleiben.
+      </p>
+      <div class="hero-actions">
+        <button id="presetEthUsdc" class="btn btn-primary" type="button" data-i18n="presetEthUsdc">Beispiel: ETH/USDC 2x (50/50)</button>
+        <button id="presetBalancer" class="btn btn-secondary" type="button" data-i18n="presetBalancer">Beispiel: 80/20 Pool (3x)</button>
+        <button id="presetStakingCliff" class="btn btn-secondary" type="button" data-i18n="presetStakingCliff">Beispiel: 256-€-Steuerklippe</button>
+      </div>
+    </section>
+
+    <section class="card" id="ilSection">
+      <div class="card-header">
+        <h2 data-i18n="tabIl">Modul 1: DeFi Impermanent Loss &amp; APY Break-Even</h2>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="ilCurrency" data-i18n="currencyLabel">Währung</label>
+          <select id="ilCurrency">
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="poolWeight" data-i18n="poolWeightLabel">Pool-Gewichtung</label>
+          <select id="poolWeight">
+            <option value="0.5">50 / 50 (Uniswap / Standard)</option>
+            <option value="0.8">80 / 20 (Balancer Weighted)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="depositFiat" data-i18n="depositLabel">Eingesetztes Kapital</label>
+          <input id="depositFiat" type="number" min="0" step="any" value="1000" />
+        </div>
+        <div class="field">
+          <label for="feeApy" data-i18n="feeApyLabel">Geschätzte Fee-APY (%)</label>
+          <input id="feeApy" type="number" min="0" step="any" value="20" />
+        </div>
+        <div class="field">
+          <label for="holdingDays" data-i18n="daysLabel">Haltedauer (Tage)</label>
+          <input id="holdingDays" type="number" min="0" step="1" value="90" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="priceAStart" data-i18n="tokenAStartLabel">Token A Startpreis</label>
+          <input id="priceAStart" type="number" min="0.000001" step="any" value="2500" />
+        </div>
+        <div class="field">
+          <label for="priceAEnd" data-i18n="tokenAEndLabel">Token A Ziel-/Aktuellpreis</label>
+          <input id="priceAEnd" type="number" min="0.000001" step="any" value="5000" />
+        </div>
+        <div class="field">
+          <label for="priceBStart" data-i18n="tokenBStartLabel">Token B Startpreis</label>
+          <input id="priceBStart" type="number" min="0.000001" step="any" value="1" />
+        </div>
+        <div class="field">
+          <label for="priceBEnd" data-i18n="tokenBEndLabel">Token B Ziel-/Aktuellpreis</label>
+          <input id="priceBEnd" type="number" min="0.000001" step="any" value="1" />
+        </div>
+      </div>
+
+      <div id="ilError" class="status-banner banner-bad hidden"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiHodl">HODL-Wert</span>
+          <strong class="kpi-value" id="outHodl">0,00 €</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiLp">LP-Wert (ohne Gebühren)</span>
+          <strong class="kpi-value" id="outLp">0,00 €</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiIl">Impermanent Loss</span>
+          <strong class="kpi-value" id="outIl">0,00 %</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiFees">Geschätzte Gebühren</span>
+          <strong class="kpi-value text-good" id="outFees">0,00 €</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiNet">Netto vs. HODL (inkl. Fees)</span>
+          <strong class="kpi-value" id="outNet">0,00 €</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiBreakEven">Break-Even durch Fees</span>
+          <strong class="kpi-value" id="outBreakEven">0 Tage</strong>
+        </div>
+      </div>
+
+      <div id="ilSummaryBanner" class="status-banner"></div>
+    </section>
+
+    <section class="card" id="stakingSection">
+      <div class="card-header">
+        <h2 data-i18n="tabStaking">Modul 2: Staking &amp; Lending Steuer (§ 22 Nr. 3 EStG)</h2>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="stakingRewards" data-i18n="stakingRewardsLabel">Staking- / Lending-Erträge pro Jahr (€)</label>
+          <input id="stakingRewards" type="number" min="0" step="0.01" value="240" />
+        </div>
+        <div class="field">
+          <label for="otherSection22" data-i18n="other22Label">Sonstige § 22 Nr. 3 Einkünfte (€, optional)</label>
+          <input id="otherSection22" type="number" min="0" step="0.01" value="0" />
+        </div>
+        <div class="field">
+          <label for="stakingExpenses" data-i18n="expensesLabel">Werbungskosten / Gas-Gebühren (€, optional)</label>
+          <input id="stakingExpenses" type="number" min="0" step="0.01" value="0" />
+        </div>
+        <div class="field">
+          <label for="taxRate" data-i18n="taxRateLabel">Persönlicher Grenzsteuersatz (%)</label>
+          <input id="taxRate" type="number" min="0" max="100" step="0.5" value="35" />
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiNetIncome">Relevante Einkünfte (§ 22 Nr. 3)</span>
+          <strong class="kpi-value" id="outNetIncome">0,00 €</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiStatus">256-€-Freigrenze Status</span>
+          <strong class="kpi-value" id="outTaxStatus">Steuerfrei</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiTax">Geschätzte Steuerlast</span>
+          <strong class="kpi-value" id="outTax">0,00 €</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiAfterTax">Netto nach Steuern</span>
+          <strong class="kpi-value text-good" id="outAfterTax">0,00 €</strong>
+        </div>
+      </div>
+
+      <div id="stakingBanner" class="status-banner"></div>
+
+      <div class="info-box">
+        <h3 data-i18n="bmfTitle">BMF-Klarstellung zur Haltefrist (Staking &amp; Lending)</h3>
+        <p data-i18n="bmfText">
+          Nach den BMF-Schreiben zur ertragsteuerlichen Behandlung von Kryptowerten (10.05.2022 / aktualisiert 06.03.2025) verlängert Staking oder Lending die 1-jährige Spekulationsfrist des § 23 EStG für die eingesetzten Coins NICHT auf 10 Jahre. Die erhaltenen Rewards sind bei Zufluss zum Marktwert als sonstige Einkünfte (§ 22 Nr. 3 EStG) anzusetzen.
+        </p>
+      </div>
+    </section>
+
+    <section class="card cross-card">
+      <div>
+        <h2 data-i18n="crossTitle">Krypto-Verkäufe &amp; § 23 EStG FIFO berechnen?</h2>
+        <p data-i18n="crossDesc">Nutze unser kostenloses Schwester-Tool ChainFIFO (100 % Offline, 5 Börsen-Auto-Importer, 1-Jahres-Haltefrist &amp; 1.000-€-Freigrenze).</p>
+      </div>
+      <a class="btn btn-primary" href="https://2fast2hunter-ai.github.io/chainfifo/" target="_blank" rel="noopener noreferrer" data-i18n="crossBtn">Zu ChainFIFO wechseln →</a>
+    </section>
+
+    <section class="card support-card">
+      <h2 data-i18n="supportTitle">Hat dir ChainYield Zeit oder teure Rechenfehler gespart?</h2>
+      <p data-i18n="supportDesc">
+        ChainYield ist 100 % kostenlos, ohne Account, ohne Tracking und ohne Werbung. Unterstütze die Weiterentwicklung direkt per USDC oder Bitcoin:
+      </p>
+      <div class="wallet-grid">
+        <div class="wallet-box">
+          <span class="wallet-tag usdc">USDC (Base / Ethereum / Polygon / Arbitrum)</span>
+          <div class="wallet-body">
+            <img class="wallet-qr" src="./assets/qr-usdc.svg" alt="USDC Wallet QR Code" width="104" height="104" loading="lazy" />
+            <div class="wallet-meta">
+              <code class="wallet-addr">0xA203F211bcc256Be970cbBd4FC7527EE61Bb66A8</code>
+              <button class="btn btn-secondary copy-btn" type="button" data-copy="0xA203F211bcc256Be970cbBd4FC7527EE61Bb66A8" data-i18n="copyAddr">Adresse kopieren</button>
+            </div>
+          </div>
+        </div>
+        <div class="wallet-box">
+          <span class="wallet-tag btc">Bitcoin (BTC Native SegWit)</span>
+          <div class="wallet-body">
+            <img class="wallet-qr" src="./assets/qr-btc.svg" alt="Bitcoin Wallet QR Code" width="104" height="104" loading="lazy" />
+            <div class="wallet-meta">
+              <code class="wallet-addr">bc1qjepz4syyw3agfjsjttw5j4ww8tq8mtvqc9mpq4</code>
+              <button class="btn btn-secondary copy-btn" type="button" data-copy="bc1qjepz4syyw3agfjsjttw5j4ww8tq8mtvqc9mpq4" data-i18n="copyAddr">Adresse kopieren</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p data-i18n="disclaimer">
+      Hinweis: ChainYield ist ein kostenloses Rechenwerkzeug und ersetzt keine individuelle Steuer- oder Anlageberatung (§ 22 Nr. 3 EStG ohne Gewähr). Alle Berechnungen erfolgen 100 % lokal im Browser.
+    </p>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
