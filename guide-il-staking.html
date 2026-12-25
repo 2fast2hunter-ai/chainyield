@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impermanent Loss (50/50 vs. 80/20) &amp; Staking-Steuer 2026 (§ 22 Nr. 3 EStG 256-€-Freigrenze) | ChainYield</title>
+  <meta name="description" content="Praxis-Guide 2026: Impermanent Loss Tabelle für 50/50 &amp; 80/20 DeFi-Pools, APY-Break-Even berechnen und die strenge 256-€-Freigrenze für Krypto-Staking nach § 22 Nr. 3 EStG verstehen." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Impermanent Loss &amp; Staking-Steuer 2026 (§ 22 Nr. 3 EStG) — Guide | ChainYield" />
+  <meta property="og:description" content="Alle Formeln &amp; Tabellen zu DeFi Impermanent Loss (50/50 vs. 80/20) und der 256-€-Freigrenze beim Krypto-Staking in Deutschland." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://2fast2hunter-ai.github.io/chainyield/guide-il-staking.html" />
+  <link rel="canonical" href="https://2fast2hunter-ai.github.io/chainyield/guide-il-staking.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Impermanent Loss (50/50 vs. 80/20) & Staking-Steuer 2026 (§ 22 Nr. 3 EStG)",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "inLanguage": "de",
+    "author": { "@type": "Organization", "name": "ChainYield" },
+    "mainEntityOfPage": "https://2fast2hunter-ai.github.io/chainyield/guide-il-staking.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html" style="text-decoration:none;color:inherit">
+        <div class="logo-badge">CY</div>
+        <div>
+          <strong>ChainYield</strong>
+          <span class="tagline">100 % Offline DeFi IL- &amp; Staking-Steuerrechner (§ 22 Nr. 3 EStG)</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="./index.html">Rechner</a>
+        <a href="https://2fast2hunter-ai.github.io/chainfifo/" target="_blank" rel="noopener noreferrer">ChainFIFO (§ 23 EStG) ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card guide-article">
+      <h1>Impermanent Loss (50/50 vs. 80/20) &amp; Krypto-Staking-Steuer 2026 (§ 22 Nr. 3 EStG)</h1>
+      <p>
+        Wer Liquidität in DeFi-Pools (z. B. Uniswap, Balancer, Aerodrome) bereitstellt oder Kryptowährungen staked, übersieht häufig zwei Renditekiller:
+        den <strong>Impermanent Loss (IL)</strong> bei starken Preisbewegungen und die deutsche <strong>256-€-Freigrenze</strong> nach <strong>§ 22 Nr. 3 EStG</strong>.
+        Dieser Leitfaden zeigt die exakten Zahlen — und wie du beides in Sekunden 100 % offline nachrechnest.
+      </p>
+
+      <h2>1. Impermanent Loss einfach erklärt: 50/50 vs. 80/20 Pools</h2>
+      <p>
+        Ein Automated Market Maker (AMM) hält die Gewichtung der Token im Pool konstant (z. B. 50/50 bei Uniswap v2 oder 80/20 bei Balancer).
+        Steigt oder fällt der Preis eines Tokens relativ zum anderen, verkaufen Arbitrageure den steigenden Token aus dem Pool heraus.
+        Im Vergleich zum einfachen Halten (<strong>HODL</strong>) entsteht dadurch ein relativer Minderwert — der <strong>Impermanent Loss</strong>.
+      </p>
+
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Preisänderung Token A (Relativ)</th>
+            <th>Impermanent Loss (50/50 Pool)</th>
+            <th>Impermanent Loss (80/20 Pool)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1,25x (+25 %)</td><td>-0,62 %</td><td>-0,24 %</td></tr>
+          <tr><td>1,50x (+50 %)</td><td>-2,02 %</td><td>-0,78 %</td></tr>
+          <tr><td>2,00x (+100 %)</td><td>-5,72 %</td><td>-2,16 %</td></tr>
+          <tr><td>3,00x (+200 %)</td><td>-13,40 %</td><td>-4,95 %</td></tr>
+          <tr><td>5,00x (+400 %)</td><td>-25,46 %</td><td>-9,44 %</td></tr>
+          <tr><td>0,50x (-50 %)</td><td>-5,72 %</td><td>-2,99 %</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Wann lohnt sich ein LP trotz Impermanent Loss? (APY Break-Even)</h3>
+      <p>
+        Ein Liquidity Pool schlägt HODL erst dann, wenn die verdienten <strong>Trading-Fees (APY)</strong> den Impermanent Loss übersteigen.
+        Beispiel: Bei einem 2x-Preisanstieg im 50/50-Pool (-5,72 % IL) und 20 % Fee-APY brauchst du gut <strong>105 Tage</strong>, bis die Gebühren den Impermanent Loss ausgleichen.
+        Mit dem <a href="./index.html">ChainYield IL-Rechner</a> kannst du beliebige Preisziele, Pool-Gewichtungen und Haltedauern exakt durchspielen.
+      </p>
+
+      <h2>2. Staking- &amp; Lending-Steuer in Deutschland (§ 22 Nr. 3 EStG)</h2>
+      <p>
+        Laufende Erträge aus <strong>Staking, Lending, Liquidity Mining oder Masternodes</strong> gehören im deutschen Steuerrecht zu den
+        <em>sonstigen Einkünften</em> nach <strong>§ 22 Nr. 3 EStG</strong>. Maßgeblich ist der Marktwert in Euro zum Zeitpunkt des Zuflusses.
+      </p>
+      <ul>
+        <li><strong>Strenge 256-€-Freigrenze (Steuerklippe!):</strong> Liegen alle deine Einkünfte nach § 22 Nr. 3 EStG (abzüglich Werbungskosten) im Kalenderjahr bei maximal <strong>255,99 €</strong>, zahlst du <strong>0,00 € Steuern</strong>.</li>
+        <li><strong>Ab exakt 256,00 €:</strong> Die Freigrenze verfällt komplett — der <strong>gesamte Betrag</strong> wird mit deinem persönlichen Einkommensteuersatz versteuert (kein Freibetrag!).</li>
+        <li><strong>BMF-Klarstellung zur Haltefrist:</strong> Laut BMF-Schreiben verlängert Staking oder Lending die 1-Jahres-Haltefrist beim späteren Verkauf nach <strong>§ 23 EStG</strong> <em>nicht</em> auf 10 Jahre. Die gestakten Coins selbst bleiben nach 1 Jahr Haltedauer steuerfrei verkaufbar (die erhaltenen Rewards starten beim Zufluss ihre eigene 1-Jahres-Frist).</li>
+      </ul>
+
+      <h2>3. Quick Summary (English)</h2>
+      <p>
+        <strong>Impermanent Loss (IL)</strong> measures the relative underperformance of a DeFi Liquidity Pool compared to holding assets (HODL).
+        While a 2x price move causes <strong>-5.72 % IL</strong> in a standard 50/50 AMM pool, an 80/20 weighted pool reduces it to <strong>-2.16 %</strong>.
+        For German tax residents, staking &amp; lending rewards fall under <strong>§ 22 Nr. 3 EStG</strong> with a strict <strong>256 € exemption threshold (Freigrenze)</strong>:
+        stay below 256 € net per year for 0 € tax, or pay your marginal rate on the entire amount once you hit 256 €.
+      </p>
+
+      <div class="guide-cta">
+        <div>
+          <strong>Jetzt 100 % offline nachrechnen:</strong><br />
+          Simuliere deinen eigenen Pool-Break-Even &amp; prüfe die 256-€-Freigrenze direkt im Browser.
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="./index.html">Zum ChainYield-Rechner →</a>
+          <a class="btn btn-secondary" href="https://2fast2hunter-ai.github.io/chainfifo/" target="_blank" rel="noopener noreferrer">Krypto-Verkäufe: ChainFIFO (§ 23 EStG)</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="card support-card">
+      <h2>Hat dir dieser Guide geholfen?</h2>
+      <p>ChainYield &amp; ChainFIFO sind 100 % kostenlos, werbefrei und ohne Tracking. Freiwillige Unterstützung direkt On-Chain:</p>
+      <div class="wallet-grid">
+        <div class="wallet-box">
+          <span class="wallet-tag usdc">USDC (Base / Ethereum / Polygon / Arbitrum)</span>
+          <div class="wallet-body">
+            <img class="wallet-qr" src="./assets/qr-usdc.svg" alt="USDC Wallet QR Code" width="104" height="104" loading="lazy" />
+            <div class="wallet-meta">
+              <code class="wallet-addr">0xA203F211bcc256Be970cbBd4FC7527EE61Bb66A8</code>
+            </div>
+          </div>
+        </div>
+        <div class="wallet-box">
+          <span class="wallet-tag btc">Bitcoin (BTC Native SegWit)</span>
+          <div class="wallet-body">
+            <img class="wallet-qr" src="./assets/qr-btc.svg" alt="Bitcoin Wallet QR Code" width="104" height="104" loading="lazy" />
+            <div class="wallet-meta">
+              <code class="wallet-addr">bc1qjepz4syyw3agfjsjttw5j4ww8tq8mtvqc9mpq4</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Hinweis: Dieser Leitfaden dient der allgemeinen Information und ersetzt keine individuelle Steuer- oder Anlageberatung (§ 22 Nr. 3 / § 23 EStG ohne Gewähr).</p>
+  </footer>
+</body>
+</html>
